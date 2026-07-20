@@ -13,7 +13,6 @@ import { Route as UeberUnsRouteImport } from './routes/ueber-uns'
 import { Route as LeistungenRouteImport } from './routes/leistungen'
 import { Route as KontaktRouteImport } from './routes/kontakt'
 import { Route as ImpressumRouteImport } from './routes/impressum'
-import { Route as Datenschutz2RouteImport } from './routes/datenschutz 2'
 import { Route as DatenschutzRouteImport } from './routes/datenschutz'
 import { Route as CookiesRouteImport } from './routes/cookies'
 import { Route as AgbRouteImport } from './routes/agb'
@@ -37,11 +36,6 @@ const KontaktRoute = KontaktRouteImport.update({
 const ImpressumRoute = ImpressumRouteImport.update({
   id: '/impressum',
   path: '/impressum',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const Datenschutz2Route = Datenschutz2RouteImport.update({
-  id: '/datenschutz 2',
-  path: '/datenschutz 2',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DatenschutzRoute = DatenschutzRouteImport.update({
@@ -70,7 +64,6 @@ export interface FileRoutesByFullPath {
   '/agb': typeof AgbRoute
   '/cookies': typeof CookiesRoute
   '/datenschutz': typeof DatenschutzRoute
-  '/datenschutz 2': typeof Datenschutz2Route
   '/impressum': typeof ImpressumRoute
   '/kontakt': typeof KontaktRoute
   '/leistungen': typeof LeistungenRoute
@@ -81,7 +74,6 @@ export interface FileRoutesByTo {
   '/agb': typeof AgbRoute
   '/cookies': typeof CookiesRoute
   '/datenschutz': typeof DatenschutzRoute
-  '/datenschutz 2': typeof Datenschutz2Route
   '/impressum': typeof ImpressumRoute
   '/kontakt': typeof KontaktRoute
   '/leistungen': typeof LeistungenRoute
@@ -93,7 +85,6 @@ export interface FileRoutesById {
   '/agb': typeof AgbRoute
   '/cookies': typeof CookiesRoute
   '/datenschutz': typeof DatenschutzRoute
-  '/datenschutz 2': typeof Datenschutz2Route
   '/impressum': typeof ImpressumRoute
   '/kontakt': typeof KontaktRoute
   '/leistungen': typeof LeistungenRoute
@@ -106,7 +97,6 @@ export interface FileRouteTypes {
     | '/agb'
     | '/cookies'
     | '/datenschutz'
-    | '/datenschutz 2'
     | '/impressum'
     | '/kontakt'
     | '/leistungen'
@@ -117,7 +107,6 @@ export interface FileRouteTypes {
     | '/agb'
     | '/cookies'
     | '/datenschutz'
-    | '/datenschutz 2'
     | '/impressum'
     | '/kontakt'
     | '/leistungen'
@@ -128,7 +117,6 @@ export interface FileRouteTypes {
     | '/agb'
     | '/cookies'
     | '/datenschutz'
-    | '/datenschutz 2'
     | '/impressum'
     | '/kontakt'
     | '/leistungen'
@@ -140,7 +128,6 @@ export interface RootRouteChildren {
   AgbRoute: typeof AgbRoute
   CookiesRoute: typeof CookiesRoute
   DatenschutzRoute: typeof DatenschutzRoute
-  Datenschutz2Route: typeof Datenschutz2Route
   ImpressumRoute: typeof ImpressumRoute
   KontaktRoute: typeof KontaktRoute
   LeistungenRoute: typeof LeistungenRoute
@@ -175,13 +162,6 @@ declare module '@tanstack/react-router' {
       path: '/impressum'
       fullPath: '/impressum'
       preLoaderRoute: typeof ImpressumRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/datenschutz 2': {
-      id: '/datenschutz 2'
-      path: '/datenschutz 2'
-      fullPath: '/datenschutz 2'
-      preLoaderRoute: typeof Datenschutz2RouteImport
       parentRoute: typeof rootRouteImport
     }
     '/datenschutz': {
@@ -220,7 +200,6 @@ const rootRouteChildren: RootRouteChildren = {
   AgbRoute: AgbRoute,
   CookiesRoute: CookiesRoute,
   DatenschutzRoute: DatenschutzRoute,
-  Datenschutz2Route: Datenschutz2Route,
   ImpressumRoute: ImpressumRoute,
   KontaktRoute: KontaktRoute,
   LeistungenRoute: LeistungenRoute,
