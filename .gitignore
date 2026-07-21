@@ -20,6 +20,12 @@ dist-ssr
 .wrangler/
 .dev.vars
 
+# Netlify build output
+.netlify/
+
+# npm lockfile (dieses Projekt nutzt Bun / bun.lock)
+package-lock.json
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

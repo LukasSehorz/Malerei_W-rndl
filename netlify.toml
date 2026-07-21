@@ -1,0 +1,16 @@
+[build]
+  # Baut das TanStack-Start/Nitro-Projekt. Netlify installiert Bun automatisch
+  # anhand der bun.lock; lokal/CI funktioniert derselbe Command auch mit npm.
+  command = "bun run build"
+  # Nitro (netlify-Preset) legt die statischen Assets in dist/ ab und erzeugt
+  # die SSR-Function separat unter .netlify/functions-internal/ (von Netlify
+  # automatisch aufgegriffen). publish zeigt daher auf dist/.
+  publish = "dist"
+
+[build.environment]
+  # Nitro auf das Netlify-Preset umstellen. Default im Projekt war Cloudflare
+  # (siehe Kommentar in vite.config.ts) — ohne dies schlägt das Deploy fehl,
+  # weil ein Cloudflare-Worker-Output statt Netlify-Functions gebaut wird.
+  NITRO_PRESET = "netlify"
+  # TanStack Start / Vite 8 brauchen ein aktuelles Node.
+  NODE_VERSION = "22"
