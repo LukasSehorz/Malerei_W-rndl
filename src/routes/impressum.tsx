@@ -124,6 +124,13 @@ function Page() {
           nur für den privaten, nicht kommerziellen Gebrauch gestattet.
         </p>
       </Section>
+
+      <Section title="Hinweis zu KI-generierten Inhalten">
+        <p>
+          Teile der Inhalte dieser Website (Texte und Bilder) wurden mit Unterstützung von
+          künstlicher Intelligenz erstellt und redaktionell geprüft.
+        </p>
+      </Section>
     </LegalPage>
   );
 }

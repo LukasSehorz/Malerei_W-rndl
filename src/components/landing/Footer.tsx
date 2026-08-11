@@ -63,6 +63,9 @@ export function Footer() {
             <Link to="/cookies" className="py-2 hover:text-white sm:py-0">Cookies</Link>
           </div>
         </div>
+        <div className="mx-auto max-w-7xl px-4 pb-6 text-xs text-white/60 sm:px-6 lg:px-8">
+          Teile der Inhalte dieser Website wurden mit Unterstützung von KI erstellt.
+        </div>
       </div>
     </footer>
   );
