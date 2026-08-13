@@ -46,7 +46,7 @@ export function Section({ title, children }: { title: string; children: ReactNod
   return (
     <section className="space-y-3">
       <h2 className="font-serif text-xl font-semibold text-ink sm:text-2xl">{title}</h2>
-      <div className="space-y-3 text-sm leading-relaxed text-muted-foreground [&_a]:text-brand [&_a]:underline [&_strong]:font-semibold [&_strong]:text-foreground">
+      <div className="space-y-3 text-sm leading-relaxed text-muted-foreground [&_a]:text-brand [&_a]:underline [&_code]:rounded [&_code]:bg-muted [&_code]:px-1 [&_code]:py-0.5 [&_code]:text-[0.85em] [&_code]:text-foreground [&_strong]:font-semibold [&_strong]:text-foreground">
         {children}
       </div>
     </section>

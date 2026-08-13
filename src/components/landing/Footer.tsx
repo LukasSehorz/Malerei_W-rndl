@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import logo from "@/assets/logo.png";
+import { openConsentSettings } from "@/lib/consent";
 
 export function Footer() {
   return (
@@ -61,6 +62,13 @@ export function Footer() {
             <Link to="/datenschutz" className="py-2 hover:text-white sm:py-0">Datenschutz</Link>
             <Link to="/agb" className="py-2 hover:text-white sm:py-0">AGB</Link>
             <Link to="/cookies" className="py-2 hover:text-white sm:py-0">Cookies</Link>
+            <button
+              type="button"
+              onClick={openConsentSettings}
+              className="py-2 text-left hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 sm:py-0"
+            >
+              Cookie-Einstellungen
+            </button>
           </div>
         </div>
         <div className="mx-auto max-w-7xl px-4 pb-6 text-xs text-white/60 sm:px-6 lg:px-8">

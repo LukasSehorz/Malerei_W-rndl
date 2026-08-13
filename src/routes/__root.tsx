@@ -11,7 +11,9 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { consentBootstrapScript, gtmLoaderScript, gtmNoscriptHtml } from "../lib/gtm";
 import { Toaster } from "@/components/ui/sonner";
+import { CookieConsent } from "@/components/CookieConsent";
 
 function NotFoundComponent() {
   return (
@@ -76,7 +78,8 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => ({
     meta: [
-      { charSet: "utf-8" },
+      // charSet steht fest im Dokument-Head (siehe RootShell), damit es auch
+      // vor den GTM-Inline-Skripten in den ersten Bytes der Antwort liegt.
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Malerei Peter Wörndle – Malerbetrieb in Taufkirchen (Vils)" },
       {
@@ -128,9 +131,20 @@ function RootShell({ children }: { children: ReactNode }) {
   return (
     <html lang="de">
       <head>
+        <meta charSet="utf-8" />
+        {/* Google Consent Mode v2 – MUSS vor dem GTM-Loader laufen. Setzt alle
+            einwilligungspflichtigen Kategorien auf "denied" und spielt danach
+            eine bereits gespeicherte Entscheidung ein. */}
+        <script dangerouslySetInnerHTML={{ __html: consentBootstrapScript }} />
+        {/* Google Tag Manager */}
+        <script dangerouslySetInnerHTML={{ __html: gtmLoaderScript }} />
+        {/* End Google Tag Manager */}
         <HeadContent />
       </head>
       <body>
+        {/* Google Tag Manager (noscript) */}
+        <noscript dangerouslySetInnerHTML={{ __html: gtmNoscriptHtml }} />
+        {/* End Google Tag Manager (noscript) */}
         {children}
         <Scripts />
       </body>
@@ -145,6 +159,7 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       <Outlet />
       <Toaster position="top-center" richColors />
+      <CookieConsent />
     </QueryClientProvider>
   );
 }

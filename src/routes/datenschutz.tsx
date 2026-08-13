@@ -20,7 +20,7 @@ function Page() {
     <LegalPage
       title="Datenschutzerklärung"
       intro="Wir freuen uns über Ihr Interesse an unserem Betrieb. Der Schutz Ihrer personenbezogenen Daten ist uns wichtig. Nachfolgend informieren wir Sie darüber, welche Daten wir erheben und wofür wir sie verwenden."
-      updated="Juli 2026"
+      updated="August 2026"
     >
       <Section title="1. Verantwortlicher">
         <p>Verantwortlich für die Datenverarbeitung auf dieser Website ist:</p>
@@ -156,16 +156,70 @@ function Page() {
         </p>
       </Section>
 
-      <Section title="7. Cookies">
+      <Section title="7. Cookies und Einwilligung">
         <p>
-          Diese Website setzt <strong>keine Cookies</strong> zu Analyse-, Marketing- oder
-          Tracking-Zwecken ein. Es findet keine Reichweitenmessung und keine Profilbildung statt.
-          Einzelheiten finden Sie in unserer{" "}
-          <Link to="/cookies">Cookie-Erklärung</Link>.
+          Diese Website verwendet Cookies bzw. vergleichbare Speichertechniken. Alles, was für den
+          Betrieb der Website nicht unbedingt erforderlich ist, setzen wir{" "}
+          <strong>erst nach Ihrer ausdrücklichen Einwilligung</strong> ein. Beim ersten Aufruf
+          erhalten Sie dazu einen Hinweis, in dem Sie zwischen „Alle akzeptieren", „Nur notwendige"
+          und einer Auswahl einzelner Kategorien (Statistik/Analyse, Marketing) entscheiden können.
+        </p>
+        <p>
+          Ihre Entscheidung speichern wir unter dem Eintrag <code>cookie_consent_v1</code> im
+          lokalen Speicher Ihres Browsers. Dieser Eintrag ist technisch notwendig, damit wir Sie
+          nicht bei jedem Seitenaufruf erneut fragen müssen; er wird nicht an uns übertragen.
+        </p>
+        <p>
+          Rechtsgrundlage für einwilligungspflichtige Speicherungen ist Art. 6 Abs. 1 lit. a DSGVO
+          in Verbindung mit § 25 Abs. 1 TDDDG, für technisch notwendige Speicherungen § 25 Abs. 2
+          TDDDG und unser berechtigtes Interesse am sicheren Betrieb (Art. 6 Abs. 1 lit. f DSGVO).
+        </p>
+        <p>
+          Sie können Ihre Einwilligung jederzeit mit Wirkung für die Zukunft über den Link
+          „Cookie-Einstellungen" im Fußbereich jeder Seite ändern oder widerrufen. Eine Übersicht
+          aller Kategorien finden Sie in unserer <Link to="/cookies">Cookie-Erklärung</Link>.
         </p>
       </Section>
 
-      <Section title="8. Schriftarten">
+      <Section title="8. Google Tag Manager und Google Consent Mode v2">
+        <p>
+          Wir setzen den Google Tag Manager ein, einen Dienst der Google Ireland Limited, Gordon
+          House, Barrow Street, Dublin 4, Irland. Der Tag Manager ist ein Verwaltungswerkzeug, über
+          das Website-Tags gebündelt eingebunden werden. Er selbst erstellt keine Nutzungsprofile
+          und speichert von sich aus keine Cookies mit personenbezogenen Daten; er kann jedoch
+          weitere Dienste – etwa zur Reichweitenmessung oder Werbemessung – auslösen.
+        </p>
+        <p>
+          Zur Steuerung nutzen wir den <strong>Google Consent Mode v2</strong>: Beim Laden der Seite
+          werden die Signale <code>ad_storage</code>, <code>ad_user_data</code>,{" "}
+          <code>ad_personalization</code> und <code>analytics_storage</code> zunächst auf „denied"
+          (abgelehnt) gesetzt. Erst wenn Sie im Cookie-Hinweis zustimmen, werden die entsprechenden
+          Signale auf „granted" (erteilt) gesetzt. Ohne Ihre Einwilligung werden dadurch keine
+          Cookies zu Analyse- oder Marketingzwecken gesetzt oder ausgelesen.
+        </p>
+        <p>
+          Beim Abruf des Tag Managers wird eine Verbindung zu Servern von Google hergestellt, wobei
+          Ihre IP-Adresse übertragen wird. Rechtsgrundlage ist Ihre Einwilligung nach Art. 6 Abs. 1
+          lit. a DSGVO.
+        </p>
+        <p>
+          <strong>Datenübermittlung in die USA:</strong> Eine Verarbeitung durch die Google LLC in
+          den Vereinigten Staaten ist nicht ausgeschlossen. Google LLC ist unter dem EU-U.S. Data
+          Privacy Framework zertifiziert; die EU-Kommission hat hierfür mit Beschluss vom
+          10. Juli 2023 ein angemessenes Datenschutzniveau festgestellt. Ergänzend werden die
+          Standardvertragsklauseln der EU-Kommission verwendet. Mit Google besteht ein Vertrag zur
+          Auftragsverarbeitung nach Art. 28 DSGVO.
+        </p>
+        <p>
+          Weitere Informationen finden Sie in der{" "}
+          <a href="https://policies.google.com/privacy" target="_blank" rel="noreferrer">
+            Datenschutzerklärung von Google
+          </a>
+          .
+        </p>
+      </Section>
+
+      <Section title="9. Schriftarten">
         <p>
           Die auf dieser Website verwendeten Schriftarten werden{" "}
           <strong>ausschließlich von unserem eigenen Server ausgeliefert</strong>. Es besteht keine
@@ -174,23 +228,24 @@ function Page() {
         </p>
       </Section>
 
-      <Section title="9. Keine externen Dienste">
+      <Section title="10. Keine weiteren externen Dienste">
         <p>
-          Diese Website bindet keine externen Inhalte ein. Es werden insbesondere keine Kartendienste
-          (z. B. Google Maps), keine Social-Media-Plugins, keine Videoplattformen und keine
-          Web-Analysedienste verwendet. Beim Besuch der Seiten wird ausschließlich eine Verbindung
-          zu unserem Hoster aufgebaut.
+          Über den unter Ziffer 8 beschriebenen Google Tag Manager hinaus bindet diese Website keine
+          externen Inhalte ein. Es werden insbesondere keine Kartendienste (z. B. Google Maps),
+          keine Social-Media-Plugins und keine Videoplattformen verwendet. Ohne Ihre Einwilligung
+          wird beim Besuch der Seiten außer zu unserem Hoster keine Verbindung zu Dritten
+          aufgebaut, die Ihr Verhalten auswertet.
         </p>
       </Section>
 
-      <Section title="10. Keine automatisierte Entscheidungsfindung">
+      <Section title="11. Keine automatisierte Entscheidungsfindung">
         <p>
           Eine automatisierte Entscheidungsfindung einschließlich Profiling nach Art. 22 DSGVO
           findet nicht statt.
         </p>
       </Section>
 
-      <Section title="11. Änderungen dieser Datenschutzerklärung">
+      <Section title="12. Änderungen dieser Datenschutzerklärung">
         <p>
           Wir passen diese Datenschutzerklärung an, sobald Änderungen unserer Leistungen oder der
           Rechtslage dies erforderlich machen. Es gilt jeweils die beim Besuch abrufbare Fassung.
